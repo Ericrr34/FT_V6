@@ -2327,6 +2327,10 @@ class Exchange:
         price: float = 1,
         taker_or_maker: MakerTaker = "maker",
     ) -> float:
+        # Force zero fees in dry-run mode
+        if self._config.get("dry_run", False):
+            return 0.0
+
         """
         Retrieve fee from exchange
         :param symbol: Pair
